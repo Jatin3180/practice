@@ -4,6 +4,7 @@ import com.practice.practice.Query.UserQuery;
 import com.practice.practice.entity.User;
 import com.practice.practice.payload.StudentPayload;
 import com.practice.practice.repository.UserRepository;
+import com.practice.practice.response.UserResponseDTO;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
@@ -28,9 +29,29 @@ public class StudentService {
 //    public Student getAllStudents(){
 //        return studentRepository.findAll();
 //    }
-    public List<UserQuery> list(){return studentRepository.findBYAll();};
-     public User getById(Long id){
-         return studentRepository.findById(id).orElseThrow(()->new RuntimeException("student not find"));
+    public List<UserResponseDTO> list(){
+        List<UserQuery> users =  studentRepository.findBYAll();
+        return users.stream()
+                .filter(userQuery -> userQuery.getPhone() != null)
+                .map(u -> UserResponseDTO.builder()
+                .id(u.getId())
+                .name(u.getName())
+                .phone(u.getPhone())
+                .email(u.getEmail())
+                .description(u.getDescription())
+                .standard(u.getStandard())
+                .build()).toList();
+    };
+     public UserResponseDTO getById(Long id){
+         User user =  studentRepository.findById(id).orElseThrow(()->new RuntimeException("student not find"));
+         return UserResponseDTO.builder()
+                 .standard(user.getStandard())
+                 .description(user.getDescription())
+                 .email(user.getEmail())
+                 .phone(user.getPhone())
+                 .id(user.getId())
+                 .name(user.getName())
+                 .build();
      }
      public User updateStudent(Long id, StudentPayload payload){
          User student= studentRepository.findById(id).orElseThrow(()->new RuntimeException("student not find"));
@@ -43,10 +64,12 @@ public class StudentService {
 
 
      }
-     public void  deleteStudent(Long id){
-         if (!studentRepository.existsById(id)) {
-             throw new RuntimeException("Student not found with id: " + id);
+     public String  deleteStudent(Long id){
+         if (studentRepository.existsById(id)) {
+             studentRepository.deleteById(id);
          }
-         studentRepository.deleteById(id);
+         return "Delete Student Successfully";
+
+
      }
 }

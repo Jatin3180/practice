@@ -18,8 +18,7 @@ public interface UserRepository extends JpaRepository<User,Long> {
                  d.phone as phone,
                  d.email as email,
                  d.standard as standard
-                 FROM student d
-                 
+                 FROM student d  
             """,nativeQuery = true)
     List<UserQuery> findBYAll();
 }

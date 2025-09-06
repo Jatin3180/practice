@@ -6,4 +6,5 @@ public interface UserQuery {
     public String getDescription();
     public String getPhone();
     public String getEmail();
+    public String getStandard();
 }

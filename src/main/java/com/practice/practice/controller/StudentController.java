@@ -33,8 +33,8 @@ public ResponseEntity<?> getAllStudents() {
     }
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteStudent(@PathVariable Long id){
-        studentService.deleteStudent(id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(studentService.deleteStudent(id));
+
 
     }
     @PutMapping("/{id}")
